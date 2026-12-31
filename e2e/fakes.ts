@@ -38,3 +38,30 @@ export async function attachScreenshot(page: Page, testInfo: TestInfo) {
   await testInfo.attach('screen', { body, contentType: 'image/png' })
   return body
 }
+
+/** The edges of the dark pixels in a screenshot. */
+export async function inkBox(page: Page, screenshot: Buffer) {
+  return page.evaluate(async (base64) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${base64}`
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0)
+    const { data } = context.getImageData(0, 0, image.width, image.height)
+
+    const xs: number[] = []
+    const ys: number[] = []
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] > 128) continue
+      const pixel = i / 4
+      xs.push(pixel % image.width)
+      ys.push(Math.floor(pixel / image.width))
+    }
+    const min = (values: number[]) => values.reduce((a, b) => Math.min(a, b))
+    const max = (values: number[]) => values.reduce((a, b) => Math.max(a, b))
+    return { left: min(xs), right: max(xs), top: min(ys), bottom: max(ys) }
+  }, screenshot.toString('base64'))
+}

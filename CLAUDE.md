@@ -1,41 +1,45 @@
 # Project Instructions for Claude
 
-> Template: replace every `<placeholder>` before use. This file is read by
-> Claude at the start of every session in this repo — it's the highest
-> leverage file in the whole skeleton. Keep it accurate; stale instructions
-> are worse than none.
+speed is a small speedometer web app.
 
 ## Commands
 
-- Build: `<build command>`
-- Test: `<test command>`
-- Lint: `<lint command>`
-- Format: `<format command>`
-- E2E: `<end-to-end test command>` — delete this line if the project has no UI
+- Build: `npm run build`
+- Test: `npm test`
+- Lint: `npm run lint`
+- Format: none yet, no formatter is set up
+- E2E: `npx playwright test` — Playwright 1.66.1, Chromium
+- Dev server: `npm run dev`
+- Deploy: not set up yet. Target is GitHub Pages, https://syyspe.github.io/speed/
 
 Test is the gate before a PR. E2E is slower and starts its own server; the
 verifier, Stage 4 and the autopilot run it after Test when it's set.
 
-Expected healthy output for tests: `<e.g. "N passed, 0 failed">`
+Expected healthy output for tests: `Test Files  N passed (N)`, no failures.
 
 ## Conventions
 
-- Language/runtime: `<language + version>`
-- Framework: `<framework + version>`
+- Language/runtime: TypeScript 7.1.2, Node 26.15.1 LTS (`.nvmrc`)
+- Framework: React 19.3.1, Vite 8.4.6
 - Dependency policy: `<e.g. "no new dependencies without approval">`
-- `<other hard rules — e.g. "money is always Decimal, never float">`
-- `<testing convention — e.g. "every endpoint needs an integration test">`
+- Tests: Vitest 5.1.2 unit tests sit beside the code as `src/**/*.test.{ts,tsx}`;
+  browser tests go in `e2e/*.spec.ts`.
 - Errors: not decided yet. The first plan that adds a boundary (an endpoint,
   a CLI command, external I/O) decides the contract and replaces this line;
   see the `error-handling` skill.
 - Logging: not decided yet. Decided in the same plan as `Errors:`, and
   replaces this line; see the `logging` skill.
+- UI: not decided yet. The first plan that adds or reshapes UI decides the
+  visual direction and replaces this line; see the `frontend-design`
+  skill, if installed.
 
 ## Architecture
 
-- `<top-level dir>/` — `<what lives here>`
-- `<top-level dir>/` — `<what lives here>`
-- `<note on generated code, if any — e.g. "schemas/ is generated, never edit by hand">`
+- `src/` — the React app; it runs entirely in the browser, with no server of its own
+- `src/assets/` — images imported by components and processed by Vite
+- `public/` — static files served as they are
+- `e2e/` — Playwright browser tests
+- `dist/` — build output, never edited by hand or committed
 - Details: `docs/architecture.md`; every doc is indexed in
   `docs/content-plan.md` and kept current by the `document` skill.
 
@@ -46,9 +50,6 @@ code works goes in `docs/`, where drift is checked; this section isn't.
 
 > Add to this list the second time Claude makes the same mistake — see
 > `REVIEW.md` for the review-feedback loop that feeds this section.
-
-- `<example: "don't bump dependency versions without being asked">`
-- `<example: "package X is frozen, changes go in package Y">`
 
 ## Working agreement
 

@@ -1,13 +1,15 @@
-# AI-Native SDLC Skeleton (personal scale)
+# speed
 
-A starter repo for running your own projects with Claude embedded at every
-stage. Adapted from the [AI-Native SDLC
-Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook), with the
-organizational scaffolding taken out: no product owners, no policy owners, no
-sign-off chain, no SLO control bands, no on-call routing. One person, working
-on their own things, with an agent that has enough structure to stay honest.
+A small speedometer web app, built with React, TypeScript and Vite.
 
-The core idea survives the shrink: **every stage produces a version-controlled
+```
+npm ci
+npm run dev
+```
+
+## How this project is built
+
+Work moves through four stages, and **every stage produces a version-controlled
 artifact the next stage reads.** You stay accountable for judgment calls
 (what to build, whether the plan is right, whether it merges); Claude does the
 work in between.
@@ -53,24 +55,6 @@ to take that on).
 If this rule stops paying for itself on some project, delete the hook from
 `.claude/settings.json`. It's a default, not a law.
 
-## Already have a repo with code?
-
-Don't template a new one: onboard the repo you have with this repo's
-plugin. In Claude Code, in that repo:
-
-```
-/plugin install skeleton --marketplace syyspe/ai-sdlc-skeleton-personal
-/skeleton:onboard
-```
-
-It looks first for a process the repo already follows, and lets you decide
-whether to adopt this one. Then it installs the skeleton's files without
-overwriting the repo's own, merges `CLAUDE.md`, `.claude/settings.json` and
-`.gitignore`, fills the placeholders from the code, and leaves everything
-uncommitted for you to review. From then on the repo updates with
-`/skeleton-update`, like one made from the template. Details:
-`plugin/README.md`.
-
 ## Getting started with a new project
 
 1. On GitHub, click **Use this template** on this repo → create your new
@@ -109,18 +93,6 @@ uncommitted for you to review. From then on the repo updates with
 
 Bootstrap deliberately leaves the `brief/` and `plans/` templates alone —
 those fill in from real use, not initial setup.
-
-### Maintaining this skeleton itself
-
-This repo needs to be marked as a **GitHub template repository** for step 1
-above to work: `gh repo edit <owner>/<repo> --template`, or Settings →
-General → check "Template repository". One-time setup, done once this repo
-is pushed.
-
-Changes to the skeleton itself don't use the sdlc: their brief, plan and
-docs go in `meta/`, by the `meta` skill (`.claude/skills/meta/SKILL.md`).
-`meta/CHANGELOG.md` says what each version changed and how a repo made from
-it takes the change. Bootstrap deletes both from a new project.
 
 ## Working on something
 

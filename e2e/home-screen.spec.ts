@@ -13,13 +13,13 @@ async function imageSize(page: Page, url: string) {
 }
 
 test('can be added to the Home Screen', async ({ page }, testInfo) => {
-  await page.goto('/icon-512.png')
+  await page.goto('/speed/icon-512.png')
   await attachScreenshot(page, testInfo)
-  await page.goto('/')
+  await page.goto('/speed/')
 
   const manifestLink = page.locator('link[rel="manifest"]')
-  await expect(manifestLink).toHaveAttribute('href', '/manifest.webmanifest')
-  const manifest = await (await page.request.get('/manifest.webmanifest')).json()
+  await expect(manifestLink).toHaveAttribute('href', '/speed/manifest.webmanifest')
+  const manifest = await (await page.request.get('/speed/manifest.webmanifest')).json()
   expect(manifest).toMatchObject({ name: 'Speed', display: 'standalone', start_url: './' })
 
   expect(manifest.icons).toHaveLength(2)
@@ -30,6 +30,6 @@ test('can be added to the Home Screen', async ({ page }, testInfo) => {
   }
 
   const touchIcon = page.locator('link[rel="apple-touch-icon"]')
-  await expect(touchIcon).toHaveAttribute('href', '/icon-180.png')
-  expect(await imageSize(page, '/icon-180.png')).toBe('180x180')
+  await expect(touchIcon).toHaveAttribute('href', '/speed/icon-180.png')
+  expect(await imageSize(page, '/speed/icon-180.png')).toBe('180x180')
 })

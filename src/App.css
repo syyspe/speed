@@ -1,0 +1,14 @@
+main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 8px;
+}
+
+.speed {
+  flex: 1;
+  min-height: 0;
+  font-size: 100px;
+  text-anchor: middle;
+}

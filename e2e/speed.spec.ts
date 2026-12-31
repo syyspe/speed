@@ -1,8 +1,18 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { attachScreenshot, fakeGps, fakeVisibility, sendSpeed, setVisibility } from './fakes.ts'
+import {
+  attachScreenshot,
+  fakeGps,
+  fakeVisibility,
+  fakeWakeLock,
+  sendSpeed,
+  setVisibility,
+} from './fakes.ts'
 
-test.beforeEach(({ page }) => fakeGps(page))
+test.beforeEach(async ({ page }) => {
+  await fakeGps(page)
+  await fakeWakeLock(page)
+})
 
 test('shows the GPS speed in km/h', async ({ page }, testInfo) => {
   await page.goto('/')

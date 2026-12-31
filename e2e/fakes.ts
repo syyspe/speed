@@ -5,6 +5,7 @@ declare global {
     sendSpeed: (metresPerSecond: number | null) => void
     setVisibility: (state: DocumentVisibilityState) => void
     heldLocks: Set<EventTarget>
+    isWakeLockRefused: boolean
   }
 }
 
@@ -55,12 +56,27 @@ export async function setVisibility(page: Page, state: DocumentVisibilityState) 
 export async function fakeWakeLock(page: Page) {
   await page.addInitScript(() => {
     window.heldLocks = new Set()
+    window.isWakeLockRefused = false
     const request = async () => {
+      if (window.isWakeLockRefused) throw new DOMException('Refused', 'NotAllowedError')
       const lock = new EventTarget()
       window.heldLocks.add(lock)
       return lock
     }
     Object.defineProperty(navigator, 'wakeLock', { value: { request } })
+  })
+}
+
+/** Refuses every lock until `allowWakeLock`. Call after `fakeWakeLock`, before `page.goto`. */
+export async function refuseWakeLock(page: Page) {
+  await page.addInitScript(() => {
+    window.isWakeLockRefused = true
+  })
+}
+
+export async function allowWakeLock(page: Page) {
+  await page.evaluate(() => {
+    window.isWakeLockRefused = false
   })
 }
 

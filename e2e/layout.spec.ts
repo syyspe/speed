@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test'
 import type { Page, TestInfo } from '@playwright/test'
-import { attachScreenshot, fakeGps, inkBox, sendSpeed } from './fakes.ts'
+import { attachScreenshot, fakeGps, fakeWakeLock, inkBox, sendSpeed } from './fakes.ts'
 
 const portrait = { width: 390, height: 844 }
 const landscape = { width: 844, height: 390 }
 
-test.beforeEach(({ page }) => fakeGps(page))
+test.beforeEach(async ({ page }) => {
+  await fakeGps(page)
+  await fakeWakeLock(page)
+})
 
 async function showSpeed(page: Page, testInfo: TestInfo, metresPerSecond: number) {
   await page.goto('/')

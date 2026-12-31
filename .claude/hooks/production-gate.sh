@@ -21,8 +21,9 @@ input=$(cat)
 # Match against the command's code, not the prose it carries.
 cmd=$(python3 "$(dirname "${BASH_SOURCE[0]}")/command-code.py" <<< "$input" 2>/dev/null)
 
-# TODO: match your real deploy invocation.
-if [[ "$cmd" == *"deploy"* && "$cmd" == *"production"* ]]; then
+# Production is GitHub Pages: a push to gh-pages, the gh-pages package, or a
+# deploy script or workflow ("npm run deploy", "gh workflow run deploy.yml").
+if [[ "$cmd" == *"gh-pages"* || "$cmd" == *"run deploy"* ]]; then
   if [ -z "${RELEASE_APPROVAL:-}" ]; then
     echo "Production deploys need release authorization. Get sign-off and set RELEASE_APPROVAL=1, or hand this off to a human." >&2
     exit 2

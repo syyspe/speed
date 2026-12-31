@@ -71,9 +71,9 @@ Every PR gets four passes, in this order:
 
 Do not review, or review at reduced strictness:
 
-- Generated code: `<e.g. "schemas/", "*.generated.*">`
-- Already caught by lint/format in CI: `<list>`
-- `<other excluded paths>`
+- Generated: `dist/`, `node_modules/`, `package-lock.json`, `test-results/`,
+  `playwright-report/`
+- Already caught by lint: whatever `npm run lint` (oxlint) reports
 
 ## Response loop
 

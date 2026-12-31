@@ -1,0 +1,5 @@
+project: speed
+stack: React + Node (Vite, TypeScript)
+versions: Node 26.15.1 LTS, React 19.3.1, Vite 8.4.6, TypeScript 7.1.2, Vitest 5.1.2, Playwright 1.66.1
+deploy target: GitHub Pages (not set up yet)
+date: 2026-12-31

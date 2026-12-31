@@ -1,5 +1,5 @@
 {
-  "setup": "",
+  "setup": "npm ci && npx playwright install chromium",
   "gate_retries": 2,
   "rework_rounds": 2,
   "before_after": true,

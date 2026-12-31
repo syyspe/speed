@@ -3,6 +3,7 @@ import type { Page, TestInfo } from '@playwright/test'
 declare global {
   interface Window {
     sendSpeed: (metresPerSecond: number | null) => void
+    setVisibility: (state: DocumentVisibilityState) => void
   }
 }
 
@@ -31,6 +32,22 @@ export async function fakeGps(page: Page) {
 
 export async function sendSpeed(page: Page, metresPerSecond: number | null) {
   await page.evaluate((speed) => window.sendSpeed(speed), metresPerSecond)
+}
+
+/** Lets a test hide and show the app. Call before `page.goto`. */
+export async function fakeVisibility(page: Page) {
+  await page.addInitScript(() => {
+    let visibility: DocumentVisibilityState = 'visible'
+    Object.defineProperty(document, 'visibilityState', { get: () => visibility })
+    window.setVisibility = (state) => {
+      visibility = state
+      document.dispatchEvent(new Event('visibilitychange'))
+    }
+  })
+}
+
+export async function setVisibility(page: Page, state: DocumentVisibilityState) {
+  await page.evaluate((state) => window.setVisibility(state), state)
 }
 
 export async function attachScreenshot(page: Page, testInfo: TestInfo) {

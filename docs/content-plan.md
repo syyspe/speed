@@ -12,7 +12,7 @@ git's pathspec rules. Binary files are never counted, whatever they're named.
 
 ```inventory
 include: src/ index.html
-exclude: src/assets/ src/*.test.ts src/*.test.tsx
+exclude: src/*.test.ts src/*.test.tsx
 open:
 ```
 
@@ -24,7 +24,6 @@ open:
 
 Excluded on purpose:
 
-- `src/assets/` — images, not code
 - `src/*.test.ts`, `src/*.test.tsx` — unit tests; they describe the code beside them
 
 ## Entry points

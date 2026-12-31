@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Common build/dependency dirs (harmless if unused by your stack)
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+
+# Claude Code local state
+.claude/settings.local.json
+
+# NOT ignored, deliberately: .claude/.bootstrapped. It's tracked project
+# state — git worktrees check out tracked files only, so ignoring it would
+# make every parallel worktree look unconfigured and re-run bootstrap.
+
+# Autopilot run logs. They hold file contents and command output.
+.autopilot/
+# Run logs from before the autopilot was renamed from the software factory.
+# Kept so a repo that syncs the rename doesn't stop ignoring its old logs.
+.factory/

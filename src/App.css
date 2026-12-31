@@ -9,6 +9,8 @@ main {
 .digits {
   flex: 1;
   min-height: 0;
+  /* Round digits reach slightly outside the box. */
+  overflow: visible;
   font-size: 100px;
   text-anchor: middle;
 }

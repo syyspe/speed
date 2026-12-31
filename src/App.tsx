@@ -27,7 +27,7 @@ function Digits({ text }: { text: string }) {
 
 function App() {
   const { speed, isDenied } = useSpeed()
-  useWakeLock()
+  const { isRefused, retry } = useWakeLock()
 
   if (isDenied) {
     return (
@@ -43,6 +43,11 @@ function App() {
   return (
     <main>
       <Digits text={formatSpeed(speed)} />
+      {isRefused && (
+        <button type="button" className="tap-line" onClick={retry}>
+          Tap to keep the screen on
+        </button>
+      )}
     </main>
   )
 }

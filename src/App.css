@@ -20,3 +20,19 @@ main {
   font-size: 24px;
   line-height: 1.4;
 }
+
+.tap-line {
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 24px;
+}
+
+/* Stretches the button's hit area over the whole screen. */
+.tap-line::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+}

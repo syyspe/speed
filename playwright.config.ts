@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const url = 'http://localhost:5173'
+const url = 'http://localhost:4173'
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,7 +16,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npm run dev -- --port 5173 --strictPort',
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url,
     // A reused server may be running another checkout's code.
     reuseExistingServer: false,

@@ -1,6 +1,7 @@
 import './App.css'
 import { formatSpeed } from './speed.ts'
 import { useSpeed } from './useSpeed.ts'
+import { useWakeLock } from './useWakeLock.ts'
 
 // The box around the digits, in units of 1/100 of the font size.
 const digitWidth = 70
@@ -26,6 +27,7 @@ function Digits({ text }: { text: string }) {
 
 function App() {
   const { speed, isDenied } = useSpeed()
+  useWakeLock()
 
   if (isDenied) {
     return (

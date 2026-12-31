@@ -24,19 +24,19 @@ Expected healthy output for tests: `Test Files  N passed (N)`, no failures.
 - Dependency policy: `<e.g. "no new dependencies without approval">`
 - Tests: Vitest 5.1.2 unit tests sit beside the code as `src/**/*.test.{ts,tsx}`;
   browser tests go in `e2e/*.spec.ts`.
-- Errors: not decided yet. The first plan that adds a boundary (an endpoint,
-  a CLI command, external I/O) decides the contract and replaces this line;
-  see the `error-handling` skill.
-- Logging: not decided yet. Decided in the same plan as `Errors:`, and
-  replaces this line; see the `logging` skill.
-- UI: not decided yet. The first plan that adds or reshapes UI decides the
-  visual direction and replaces this line; see the `frontend-design`
-  skill, if installed.
+- Errors: no server and no caller, so no error type or central handler. A
+  browser API failure the rider can fix shows a message saying how; any other
+  shows `--`. Unexpected errors propagate to the browser console.
+- Logging: none. The app runs only on the rider's phone, where nobody reads a
+  log. No `console.*` in committed code.
+- UI: a road sign, not a dashboard. Pure `#000` on `#fff` in every mode; no
+  other colour, no motion, no decoration. One typeface, `system-ui`, bold with
+  tabular figures. The digits are SVG text that scales to the free space;
+  messages are plain sentences below the digits or in place of them.
 
 ## Architecture
 
 - `src/` — the React app; it runs entirely in the browser, with no server of its own
-- `src/assets/` — images imported by components and processed by Vite
 - `public/` — static files served as they are
 - `e2e/` — Playwright browser tests
 - `dist/` — build output, never edited by hand or committed

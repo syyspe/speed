@@ -1,3 +1,4 @@
-export function formatSpeed(_metresPerSecond: number | null): string {
-  return ''
+export function formatSpeed(metresPerSecond: number | null): string {
+  if (metresPerSecond === null) return '--'
+  return String(Math.round(metresPerSecond * 3.6))
 }

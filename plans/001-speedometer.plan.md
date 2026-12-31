@@ -37,8 +37,9 @@ The brief's open questions, answered:
 - `public/manifest.webmanifest`, `public/icon-180.png`, `public/icon-192.png`,
   `public/icon-512.png` (new), `public/favicon.svg` (replaced) — Home Screen app
 - `e2e/fakes.ts` (new) — fake GPS, wake lock and visibility, and `inkBox`
-- `e2e/speed.spec.ts`, `e2e/layout.spec.ts`, `e2e/wake-lock.spec.ts`,
-  `e2e/home-screen.spec.ts` (new)
+- `e2e/speed.spec.ts`, `e2e/layout.spec.ts`, `e2e/denied.spec.ts`,
+  `e2e/wake-lock.spec.ts`, `e2e/home-screen.spec.ts` (new) — the denied test
+  has its own file because the others all use the fake GPS
 - `CLAUDE.md` — the `Errors:`, `Logging:` and `UI:` lines (step 1), and the
   `src/assets/` line under Architecture removed
 

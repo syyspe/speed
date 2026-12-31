@@ -21,7 +21,7 @@ Expected healthy output for tests: `Test Files  N passed (N)`, no failures.
 
 - Language/runtime: TypeScript 7.1.2, Node 26.15.1 LTS (`.nvmrc`)
 - Framework: React 19.3.1, Vite 8.4.6
-- Dependency policy: `<e.g. "no new dependencies without approval">`
+- Dependency policy: no new dependencies without approval
 - Tests: Vitest 5.1.2 unit tests sit beside the code as `src/**/*.test.{ts,tsx}`;
   browser tests go in `e2e/*.spec.ts`.
 - Errors: no server and no caller, so no error type or central handler. A

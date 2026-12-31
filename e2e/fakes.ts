@@ -4,6 +4,7 @@ declare global {
   interface Window {
     sendSpeed: (metresPerSecond: number | null) => void
     setVisibility: (state: DocumentVisibilityState) => void
+    heldLocks: Set<EventTarget>
   }
 }
 
@@ -48,6 +49,32 @@ export async function fakeVisibility(page: Page) {
 
 export async function setVisibility(page: Page, state: DocumentVisibilityState) {
   await page.evaluate((state) => window.setVisibility(state), state)
+}
+
+/** Replaces the Screen Wake Lock API. Call before `page.goto`. */
+export async function fakeWakeLock(page: Page) {
+  await page.addInitScript(() => {
+    window.heldLocks = new Set()
+    const request = async () => {
+      const lock = new EventTarget()
+      window.heldLocks.add(lock)
+      return lock
+    }
+    Object.defineProperty(navigator, 'wakeLock', { value: { request } })
+  })
+}
+
+/** Releases the locks the way the browser does by itself. */
+export async function releaseWakeLocks(page: Page) {
+  await page.evaluate(() => {
+    const released = [...window.heldLocks]
+    window.heldLocks.clear()
+    for (const lock of released) lock.dispatchEvent(new Event('release'))
+  })
+}
+
+export async function isScreenKeptOn(page: Page) {
+  return page.evaluate(() => window.heldLocks.size > 0)
 }
 
 export async function attachScreenshot(page: Page, testInfo: TestInfo) {

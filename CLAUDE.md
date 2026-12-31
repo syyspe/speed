@@ -10,7 +10,8 @@ speed is a small speedometer web app.
 - Format: none yet, no formatter is set up
 - E2E: `npx playwright test` — Playwright 1.66.1, Chromium
 - Dev server: `npm run dev`
-- Deploy: not set up yet. Target is GitHub Pages, https://syyspe.github.io/speed/
+- Deploy: every merge to `master` publishes to https://syyspe.github.io/speed/
+  through `.github/workflows/deploy.yml`
 
 Test is the gate before a PR. E2E is slower and starts its own server; the
 verifier, Stage 4 and the autopilot run it after Test when it's set.

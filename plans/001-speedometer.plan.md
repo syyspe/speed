@@ -68,7 +68,8 @@ The brief's open questions, answered:
    test: e2e `says how to allow location`
 5. `Keep the screen on`: request a screen wake lock at start, when the app
    becomes visible again, and when the lock is released while visible. — test:
-   e2e `keeps the screen on`, e2e `takes the lock again on return`
+   e2e `keeps the screen on`, e2e `takes the lock again on return`, e2e `takes
+   the lock again when it is released in use`
 6. `Ask for a tap when refused`: when a request is rejected, show the tap line.
    It is a real `<button>` whose hit area covers the screen, because iOS doesn't
    reliably send clicks from plain elements. A tap requests again, and the line

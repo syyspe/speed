@@ -34,6 +34,7 @@ a manifest, build config or CI file adds or removes one.
 | Entry point | Declared in | What starts there |
 |---|---|---|
 | `index.html` | Vite's default entry; `dev` and `build` in `package.json` | Loads `src/main.tsx`, which mounts the React app |
+| Deploy workflow | `.github/workflows/deploy.yml` | On every push to `master`: tests the app and publishes `dist/` to GitHub Pages |
 
 ## Index
 

@@ -1,6 +1,6 @@
 # Architecture
 
-<!-- sources: index.html src/main.tsx src/App.tsx src/speed.ts src/useSpeed.ts src/useWakeLock.ts src/App.css src/index.css public/manifest.webmanifest vite.config.ts package.json playwright.config.ts -->
+<!-- sources: index.html src/main.tsx src/App.tsx src/speed.ts src/useSpeed.ts src/useWakeLock.ts src/App.css src/index.css public/manifest.webmanifest vite.config.ts package.json playwright.config.ts .github/workflows/deploy.yml -->
 
 Up: [content plan](content-plan.md)
 
@@ -32,7 +32,8 @@ km/h, in digits that fill the screen, and `--` when there is no fresh reading.
   and the page's visibility.
 
 There is no server part: `npm run build` type-checks and writes static files
-to `dist/`.
+to `dist/`. GitHub Pages serves them at https://syyspe.github.io/speed/, so
+`vite.config.ts` sets the base path `/speed/`, for the dev server too.
 
 ## Entry points
 
@@ -40,4 +41,8 @@ to `dist/`.
 - **Development:** `npm run dev` starts Vite's dev server.
 - **Unit tests:** `npm test` runs Vitest, configured in `vite.config.ts`.
 - **Browser tests:** `npx playwright test`, configured in
-  `playwright.config.ts`, starts its own dev server on port 5173.
+  `playwright.config.ts`, builds the app and serves `dist/` with Vite's preview
+  server on port 4173.
+- **Publishing:** `.github/workflows/deploy.yml` runs on every push to `master`.
+  It runs the unit and browser tests, then publishes the `dist/` that the
+  browser tests ran on. If a test fails, the previous version stays live.

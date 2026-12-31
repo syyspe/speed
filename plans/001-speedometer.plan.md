@@ -154,13 +154,13 @@ Each test attaches its screenshot before asserting.
 
 1. e2e `shows the GPS speed in km/h` — 45 for a reading of 12.5 m/s
 2. e2e `fits three digits` — 108 across the screen and nothing else on it
-3. e2e `fills the screen in portrait`, e2e `fills the screen in landscape` — 45
-   edge to edge across the width, then the height
+3. e2e `fills the screen in portrait` — 45 edge to edge across the width
+3. e2e `fills the screen in landscape` — 45 edge to edge across the height
 4. e2e `is black on white in dark mode` — black digits on white with the phone
    set to dark
-5. e2e `takes the lock again on return`, e2e `asks for a tap when the lock is
-   refused` — the speed with no tap line, then with it. The lock itself can't be
-   seen; the tests check it.
+5. e2e `takes the lock again on return` — the speed with no tap line. The lock
+   itself can't be seen; the test checks it.
+5. e2e `asks for a tap when the lock is refused` — the speed with the tap line
 6. e2e `shows -- after 3 seconds without a reading` — `--` where 45 was
 7. e2e `can be added to the Home Screen` — the app icon; the test checks the
    manifest. Opening without Safari's bars shows only on the phone.

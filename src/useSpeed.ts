@@ -22,13 +22,9 @@ export function useSpeed() {
 
     function showReading(reading: GeolocationPosition) {
       anchor = updateAnchor(anchor, reading)
-      const { coords } = reading
-      if (coords.speed !== null && coords.speed >= 0) showSpeed(coords.speed)
-      else if (hasStoodStill(anchor, reading)) showSpeed(0)
-    }
-
-    function showSpeed(metresPerSecond: number) {
-      setSpeed(metresPerSecond)
+      const newSpeed = speedOf(reading, anchor)
+      if (newSpeed === null) return
+      setSpeed(newSpeed)
       window.clearTimeout(staleTimer)
       staleTimer = window.setTimeout(clearSpeed, staleAfterMs)
     }
@@ -51,4 +47,11 @@ export function useSpeed() {
   }, [])
 
   return { speed, isDenied }
+}
+
+/** The speed a reading shows, or null when it can't be worked out. */
+function speedOf(reading: GeolocationPosition, anchor: GeolocationPosition | null) {
+  const { speed } = reading.coords
+  if (speed !== null && speed >= 0) return speed
+  return hasStoodStill(anchor, reading) ? 0 : null
 }

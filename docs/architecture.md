@@ -1,13 +1,14 @@
 # Architecture
 
-<!-- sources: index.html src/main.tsx src/App.tsx src/speed.ts src/useSpeed.ts src/useWakeLock.ts src/App.css src/index.css public/manifest.webmanifest vite.config.ts package.json playwright.config.ts .github/workflows/deploy.yml -->
+<!-- sources: index.html src/main.tsx src/App.tsx src/speed.ts src/useSpeed.ts src/standstill.ts src/useWakeLock.ts src/App.css src/index.css public/manifest.webmanifest vite.config.ts package.json playwright.config.ts .github/workflows/deploy.yml -->
 
 Up: [content plan](content-plan.md)
 
 ## Purpose
 
 speed is a small speedometer web app for an iPhone. It shows the GPS speed in
-km/h, in digits that fill the screen, and `--` when there is no fresh reading.
+km/h, in digits that fill the screen: `0` when the phone is standing still, and
+`--` when the speed can't be worked out.
 
 ## Parts
 
@@ -17,9 +18,14 @@ km/h, in digits that fill the screen, and `--` when there is no fresh reading.
   digits are SVG text, so they scale with the screen. `App.css` lays the screen
   out; `index.css` sets the page-wide colours and font.
 - `src/useSpeed.ts` — watches the Geolocation API. It gives the speed in metres
-  per second, or `null` when no valid reading has come for 3 seconds or the app
+  per second, or `null` when no usable reading has come for 3 seconds or the app
   has just been hidden or shown, and says whether location is denied. A reading
-  with a `null` or negative speed is ignored.
+  with a `null` or negative speed counts as 0 if the phone has stood still, and
+  is ignored otherwise.
+- `src/standstill.ts` — decides whether the phone has stood still: its readings
+  have stayed within 5 metres of one place for at least 2 seconds. A reading
+  with an accuracy worse than 20 metres starts the wait again, so a weak signal
+  never counts as a standstill.
 - `src/speed.ts` — turns metres per second into the text on screen.
 - `src/useWakeLock.ts` — keeps the screen on through the Screen Wake Lock API.
   The browser releases the lock when the app is hidden, so it is requested

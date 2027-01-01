@@ -5,6 +5,7 @@ import {
   fakeGps,
   fakeVisibility,
   fakeWakeLock,
+  sendReading,
   sendSpeed,
   setVisibility,
 } from './fakes.ts'
@@ -79,4 +80,62 @@ test('shows -- on return until a new reading', async ({ page }, testInfo) => {
   await expect(page.getByText('--', { exact: true })).toBeVisible()
   await sendSpeed(page, 10)
   await expect(page.getByText('36', { exact: true })).toBeVisible()
+})
+
+const still = { speed: null, metresNorth: 0, accuracy: 5 }
+
+test('shows 0 when standing still', async ({ page }, testInfo) => {
+  await openWithPausedClock(page)
+  await sendReading(page, still)
+  await page.clock.runFor(1000)
+  await sendReading(page, still)
+  await expect(page.getByText('--', { exact: true })).toBeVisible()
+  await page.clock.runFor(1000)
+  await sendReading(page, still)
+  await attachScreenshot(page, testInfo)
+  await expect(page.getByText('0', { exact: true })).toBeVisible()
+})
+
+test('shows 0 after stopping', async ({ page }, testInfo) => {
+  await openWithPausedClock(page)
+  await sendReading(page, { ...still, speed: 12.5 })
+  await page.clock.runFor(1000)
+  await sendReading(page, still)
+  await expect(page.getByText('45', { exact: true })).toBeVisible()
+  await page.clock.runFor(1000)
+  await sendReading(page, still)
+  await attachScreenshot(page, testInfo)
+  await expect(page.getByText('0', { exact: true })).toBeVisible()
+})
+
+test('drops the 0 after 3 seconds without a reading', async ({ page }, testInfo) => {
+  await openWithPausedClock(page)
+  await sendReading(page, still)
+  await page.clock.runFor(2000)
+  await sendReading(page, still)
+  await page.clock.runFor(2900)
+  await expect(page.getByText('0', { exact: true })).toBeVisible()
+  await page.clock.runFor(100)
+  await attachScreenshot(page, testInfo)
+  await expect(page.getByText('--', { exact: true })).toBeVisible()
+})
+
+test('shows -- when moving without a speed', async ({ page }, testInfo) => {
+  await openWithPausedClock(page)
+  for (const metresNorth of [0, 10, 20, 30]) {
+    await sendReading(page, { ...still, metresNorth })
+    await page.clock.runFor(1000)
+  }
+  await attachScreenshot(page, testInfo)
+  await expect(page.getByText('--', { exact: true })).toBeVisible()
+})
+
+test('shows -- when the signal is weak', async ({ page }, testInfo) => {
+  await openWithPausedClock(page)
+  for (let second = 0; second < 4; second += 1) {
+    await sendReading(page, { ...still, accuracy: 100 })
+    await page.clock.runFor(1000)
+  }
+  await attachScreenshot(page, testInfo)
+  await expect(page.getByText('--', { exact: true })).toBeVisible()
 })

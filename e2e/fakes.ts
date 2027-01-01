@@ -1,7 +1,15 @@
 import type { Page, TestInfo } from '@playwright/test'
 
+interface Reading {
+  speed: number | null
+  /** How far north of a fixed start the phone is. */
+  metresNorth: number
+  accuracy: number
+}
+
 declare global {
   interface Window {
+    sendReading: (reading: Reading) => void
     sendSpeed: (metresPerSecond: number | null) => void
     setVisibility: (state: DocumentVisibilityState) => void
     heldLocks: Set<EventTarget>
@@ -15,6 +23,7 @@ export async function fakeGps(page: Page) {
     const watchers = new Map<number, PositionCallback>()
     let latest: GeolocationPosition | undefined
     let lastId = 0
+    let metresTravelled = 0
 
     navigator.geolocation.watchPosition = (onPosition) => {
       lastId += 1
@@ -25,13 +34,23 @@ export async function fakeGps(page: Page) {
     navigator.geolocation.clearWatch = (id) => {
       watchers.delete(id)
     }
-    window.sendSpeed = (speed) => {
-      latest = { coords: { speed } } as GeolocationPosition
+    window.sendReading = ({ speed, metresNorth, accuracy }) => {
+      const coords = { speed, latitude: 60 + metresNorth / 111_320, longitude: 25, accuracy }
+      latest = { coords, timestamp: Date.now() } as GeolocationPosition
       for (const onPosition of watchers.values()) onPosition(latest)
+    }
+    window.sendSpeed = (speed) => {
+      metresTravelled += 100
+      window.sendReading({ speed, metresNorth: metresTravelled, accuracy: 5 })
     }
   })
 }
 
+export async function sendReading(page: Page, reading: Reading) {
+  await page.evaluate((reading) => window.sendReading(reading), reading)
+}
+
+/** Sends a reading from a moving phone: each one is 100 metres further on. */
 export async function sendSpeed(page: Page, metresPerSecond: number | null) {
   await page.evaluate((speed) => window.sendSpeed(speed), metresPerSecond)
 }
